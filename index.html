@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physiotherapie Müller Frankfurt – Ihre Physiopraxis im Herzen Frankfurts</title>
+<meta name="description" content="Physiotherapie Müller Frankfurt – Krankengymnastik, Manuelle Therapie, Sportphysiotherapie, Massage & Rückentherapie. Jetzt Termin vereinbaren!">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#0891B2',
+        secondary: '#22D3EE',
+        cta: '#059669',
+        bg: '#ECFEFF',
+        textcol: '#164E63',
+        border: '#A5F3FC'
+      },
+      fontFamily: {
+        heading: ['Lora', 'serif'],
+        body: ['Raleway', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Raleway:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Raleway', sans-serif; background-color: #ECFEFF; color: #164E63; line-height: 1.7; }
+
+  h1, h2, h3, h4 { font-family: 'Lora', serif; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; }
+  h3 { font-size: 1.25rem; font-weight: 600; }
+
+  .section-pad { padding: 5rem 0; }
+  @media (max-width: 768px) { .section-pad { padding: 4rem 0; } }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  @media (max-width: 768px) { .container { padding: 0 1rem; } }
+
+  /* Navbar */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(236, 254, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #A5F3FC;
+    transition: box-shadow 200ms;
+  }
+  #navbar.scrolled { box-shadow: 0 4px 20px rgba(8,145,178,0.12); }
+
+  .nav-link {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    color: #164E63;
+    text-decoration: none;
+    transition: color 200ms;
+    font-size: 0.95rem;
+  }
+  .nav-link:hover { color: #0891B2; }
+
+  /* Buttons */
+  .btn-primary {
+    background: #059669; color: #fff;
+    border-radius: 50px; padding: 14px 32px;
+    font-weight: 600; font-family: 'Raleway', sans-serif;
+    text-decoration: none; display: inline-block;
+    min-height: 48px; cursor: pointer;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    border: none; font-size: 1rem;
+  }
+  .btn-primary:hover { transform: scale(1.03); box-shadow: 0 8px 24px rgba(5,150,105,0.35); }
+
+  .btn-secondary {
+    border: 2px solid #fff; color: #fff;
+    border-radius: 50px; padding: 12px 30px;
+    font-weight: 600; font-family: 'Raleway', sans-serif;
+    text-decoration: none; display: inline-block;
+    min-height: 48px; cursor: pointer;
+    transition: transform 200ms ease, background 200ms ease;
+    background: transparent; font-size: 1rem;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); transform: scale(1.03); }
+
+  /* Hero */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(rgba(8,65,92,0.65), rgba(8,65,92,0.65)),
+      url('https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center;
+    position: relative;
+  }
+
+  /* Cards */
+  .card {
+    background: #fff; border-radius: 16px;
+    border: 1px solid #A5F3FC;
+    padding: 2rem;
+    transition: transform 250ms ease, box-shadow 250ms ease;
+    box-shadow: 0 2px 12px rgba(8,145,178,0.07);
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(8,145,178,0.18); }
+
+  /* Stats */
+  .stat-card {
+    background: linear-gradient(135deg, #0891B2 0%, #22D3EE 100%);
+    border-radius: 16px; padding: 2rem 1.5rem; color: #fff; text-align: center;
+    transition: transform 250ms ease, box-shadow 250ms ease;
+  }
+  .stat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(8,145,178,0.3); }
+
+  /* Testimonials */
+  .testimonial-card {
+    background: #fff; border-radius: 16px;
+    border-left: 4px solid #22D3EE;
+    padding: 2rem; box-shadow: 0 2px 12px rgba(8,145,178,0.08);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+  }
+  .testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(8,145,178,0.18); }
+
+  /* Section title underline */
+  .section-title-line {
+    width: 60px; height: 4px;
+    background: linear-gradient(90deg, #0891B2, #22D3EE);
+    border-radius: 4px; margin: 1rem auto 0;
+  }
+
+  /* Mobile menu */
+  #mobile-menu {
+    display: none;
+    background: rgba(236, 254, 255, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #A5F3FC;
+  }
+  #mobile-menu.open { display: block; }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeInUp 0.8s ease forwards; }
+  .service-card-anim { animation: fadeInUp 0.6s ease forwards; }
+  .service-card-anim:nth-child(1) { animation-delay: 0.1s; }
+  .service-card-anim:nth-child(2) { animation-delay: 0.2s; }
+  .service-card-anim:nth-child(3) { animation-delay: 0.3s; }
+  .service-card-anim:nth-child(4) { animation-delay: 0.4s; }
+  .service-card-anim:nth-child(5) { animation-delay: 0.5s; }
+  .service-card-anim:nth-child(6) { animation-delay: 0.6s; }
+
+  /* Subtle hero pulse */
+  @keyframes heroPulse {
+    0%, 100% { opacity: 0.65; }
+    50% { opacity: 0.72; }
+  }
+  .hero-overlay { animation: heroPulse 6s ease-in-out infinite; }
+
+  /* Badge */
+  .badge {
+    display: inline-block; background: rgba(8,145,178,0.1);
+    color: #0891B2; border: 1px solid #A5F3FC;
+    border-radius: 50px; padding: 4px 16px;
+    font-size: 0.85rem; font-weight: 600;
+    font-family: 'Raleway', sans-serif;
+    margin-bottom: 1rem;
+  }
+
+  /* Partner logos */
+  .partner-badge {
+    display: inline-block; padding: 8px 20px;
+    background: #fff; border: 1px solid #A5F3FC;
+    border-radius: 8px; color: #0891B2;
+    font-weight: 600; font-size: 0.85rem;
+    filter: grayscale(100%); opacity: 0.6;
+    transition: filter 200ms, opacity 200ms;
+  }
+  .partner-badge:hover { filter: grayscale(0%); opacity: 1; }
+
+  /* Jobs banner */
+  .jobs-banner {
+    background: linear-gradient(135deg, #059669, #0891B2);
+    color: #fff; padding: 1.25rem 2rem;
+    border-radius: 12px;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  /* About image placeholder */
+  .about-img {
+    border-radius: 20px;
+    background: linear-gradient(135deg, #22D3EE 0%, #0891B2 100%);
+    min-height: 380px; position: relative; overflow: hidden;
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+
+  /* Contact box */
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+  .contact-icon { width: 44px; height: 44px; background: rgba(8,145,178,0.1); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.2rem; }
+
+  /* Stars */
+  .stars { color: #F59E0B; font-size: 1.1rem; }
+
+  /* Hamburger */
+  .hamburger { background: none; border: none; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: #0891B2; margin: 5px 0;
+    transition: transform 200ms, opacity 200ms; }
+
+  /* Google Maps placeholder */
+  .map-placeholder {
+    border-radius: 16px; overflow: hidden;
+    background: linear-gradient(135deg, #cffafe, #e0f2fe);
+    min-height: 280px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid #A5F3FC;
+    position: relative;
+  }
+
+  /* Hours table */
+  .hours-row { display: flex; justify-content: space-between; padding: 0.5rem 0;
+    border-bottom: 1px solid #e0f7fa; }
+  .hours-row:last-child { border-bottom: none; }
+
+  /* Impressum */
+  .impressum-text { font-size: 0.78rem; color: #64748b; line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .btn-primary, .btn-secondary { padding: 12px 24px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div class="container">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding: 1rem 0;">
+      <!-- Logo -->
+      <a href="#hero" style="text-decoration:none; display:flex; align-items:center; gap:0.6rem;">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,#0891B2,#22D3EE);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:1.2rem;">🩺</span>
+        </div>
+        <div>
+          <div style="font-family:'Lora',serif;font-weight:700;color:#0891B2;font-size:1.05rem;line-height:1.2;">Physiotherapie</div>
+          <div style="font-family:'Raleway',sans-serif;font-weight:600;color:#164E63;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;">Müller Frankfurt</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div style="display:flex;align-items:center;gap:2rem;" class="hidden md:flex">
+        <a href="#leistungen" class="nav-link">Leistungen</a>
+        <a href="#ueber-uns" class="nav-link">Über uns</a>
+        <a href="#warum-wir" class="nav-link">Warum wir</a>
+        <a href="#bewertungen" class="nav-link">Bewertungen</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+        <a href="tel:+4969442188383" class="btn-primary" style="padding:10px 24px;font-size:0.9rem;">Termin vereinbaren</a>
+      </div>
+
+      <!-- Hamburger Mobile -->
+      <button class="hamburger md:hidden" id="hamburger-btn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu">
+    <div class="container" style="padding-top:1rem;padding-bottom:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+      <a href="#leistungen" class="nav-link" onclick="closeMobileMenu()">Leistungen</a>
+      <a href="#ueber-uns" class="nav-link" onclick="closeMobileMenu()">Über uns</a>
+      <a href="#warum-wir" class="nav-link" onclick="closeMobileMenu()">Warum wir</a>
+      <a href="#bewertungen" class="nav-link" onclick="closeMobileMenu()">Bewertungen</a>
+      <a href="#kontakt" class="nav-link" onclick="closeMobileMenu()">Kontakt</a>
+      <a href="tel:+4969442188383" class="btn-primary" style="text-align:center;" onclick="closeMobileMenu()">Termin vereinbaren</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(8,55,80,0.68),rgba(8,55,80,0.68));z-index:0;" class="hero-overlay"></div>
+  <div class="container" style="position:relative;z-index:1;padding-top:6rem;">
+    <div class="hero-content" style="max-width:720px;">
+      <span style="display:inline-block;background:rgba(34,211,238,0.2);border:1px solid rgba(34,211,238,0.5);color:#67E8F9;border-radius:50px;padding:5px 18px;font-size:0.85rem;font-weight:600;font-family:'Raleway',sans-serif;margin-bottom:1.5rem;letter-spacing:0.5px;">
+        ✦ Physiotherapiepraxis in Frankfurt
+      </span>
+      <h1 style="color:#fff;margin-bottom:1.25rem;line-height:1.15;">
+        Ihre Gesundheit – <span style="color:#67E8F9;">unser Auftrag</span>
+      </h1>
+      <p style="color:rgba(255,255,255,0.88);font-size:1.15rem;margin-bottom:2rem;max-width:580px;font-family:'Raleway',sans-serif;">
+        Physiotherapie Müller ist Ihre moderne Physiopraxis im Herzen Frankfurts. Mit über 12 Jahren Erfahrung behandeln wir Sie individuell, einfühlsam und nachhaltig – für Ihre schnelle Genesung und langfristige Gesundheit.
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="#kontakt" class="btn-primary">Jetzt Termin buchen</a>
+        <a href="#leistungen" class="btn-secondary">Unsere Leistungen</a>
+      </div>
+      <div style="display:flex;gap:2rem;margin-top:3rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.85);font-family:'Raleway',sans-serif;font-size:0.9rem;">
+          <span style="font-size:1.2rem;">✅</span> Krankenkasse anerkannt
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.85);font-family:'Raleway',sans-serif;font-size:0.9rem;">
+          <span style="font-size:1.2rem;">✅</span> 12+ Jahre Erfahrung
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.85);font-family:'Raleway',sans-serif;font-size:0.9rem;">
+          <span style="font-size:1.2rem;">✅</span> Hausbesuche möglich
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="leistungen" class="section-pad" style="background:#fff;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <span class="badge">Unsere Leistungen</span>
+      <h2 style="color:#164E63;">Was wir für Sie tun</h2>
+      <div class="section-title-line"></div>
+      <p style="margin-top:1.25rem;color:#164E63;opacity:0.8;max-width:550px;margin-left:auto;margin-right:auto;font-size:1rem;">
+        Wir bieten ein breites Spektrum an physiotherapeutischen Behandlungen – individuell abgestimmt auf Ihre Bedürfnisse.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+      <!-- Card 1 -->
+      <div class="card service-card-anim">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🏃</div>
+        <h3 style="color:#0891B2;margin-bottom:0.75rem;">Krankengymnastik</h3>
+        <p style="color:#164E63;opacity:0.85;font-size:0.95rem;">
+          Klassische physiotherapeutische Übungen zur Wiederherstellung von Beweglichkeit, Kraft und Koordination – präzise angepasst an Ihre individuelle Diagnose.
+        </p>
+      </div>
+      <!-- Card 2 -->
+      <div class="card service-card-anim">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🤲</div>
+        <h3 style="color:#0891B2;margin-bottom:0.75rem;">Manuelle Therapie</h3>
+        <p style="color:#164E63;opacity:0.85;font-size:0.95rem;">
+          Gezielte Handgriffe zur Behandlung von Gelenk- und Wirbelsäulenproblemen. Mobilisierung, Dehnung und Schmerzreduktion auf höchstem fachlichen Niveau.
+        </p>
+      </div>
+      <!-- Card 3 -->
+      <div class="card service-card-anim">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">⚽</div>
+        <h3 style="color:#0891B2;margin-bottom:0.75rem;">Sportphysiotherapie</h3>
+        <p style="color:#164E63;opacity:0.85;font-size:0.95rem;">
+          Für Sportler aller Leistungsklassen: Verletzungsprävention, Rehabilitation nach Sportunfällen und leistungsoptimierende Behandlungskonzepte.
+        </p>
+      </div>
+      <!-- Card 4 -->
+      <div class="card service-card-anim">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">💆</div>
+        <h3 style="color:#0891B2;margin-bottom:0.75rem;">Massage</h3>
+        <p style="color:#164E63;opacity:0.85;font-size:0.95rem;">
+          Entspannende und therapeutische Massagen zur Lösung von Verspannungen, Verbesserung der Durchblutung und nachhaltigen Schmerzlinderung.
+        </p>
+      </div>
+      <!-- Card 5 -->
+      <div class="card service-card-anim">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🦴</div>
+        <h3 style="color:#0891B2;margin-bottom:0.75rem;">Rückentherapie</h3>
+        <p style="color:#164E63;opacity:0.85;font-size:0.95rem;">
+          Spezialisierte Behandlung bei Rücken- und Bandscheibenproblemen. Funktionstraining, Haltungsschulung und gezielte Kräftigung der Rumpfmuskulatur.
+        </p>
+      </div>
+      <!-- Card 6 -->
+      <div class="card service-card-anim">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🏠</div>
+        <h3 style="color:#0891B2;margin-bottom:0.75rem;">Hausbesuche</h3>
+        <p style="color:#164E63;opacity:0.85;font-size:0.95rem;">
+          Für Patienten mit eingeschränkter Mobilität kommen wir zu Ihnen nach Hause. Professionelle physiotherapeutische Behandlung in Ihrer vertrauten Umgebung.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="ueber-uns" class="section-pad" style="background:#ECFEFF;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <!-- Text -->
+      <div>
+        <span class="badge">Über uns</span>
+        <h2 style="color:#164E63;margin-bottom:1.25rem;">Ihre Praxis in Frankfurt – seit über 12 Jahren</h2>
+        <p style="color:#164E63;opacity:0.85;margin-bottom:1.25rem;font-size:1rem;">
+          Physiotherapie Müller ist Ihre moderne Physiotherapiepraxis im Herzen Frankfurts. Unter der Leitung von Jonas Müller behandeln wir Patienten aller Altersgruppen – von Kindern bis zu Senioren, von Hobbysportlern bis zu Leistungsathleten.
+        </p>
+        <p style="color:#164E63;opacity:0.85;margin-bottom:1.25rem;font-size:1rem;">
+          Mit über 12 Jahren Erfahrung und einem engagierten Therapeutenteam stehen wir für individuelle, wissenschaftlich fundierte Behandlungen. Unser Ziel ist nicht nur Ihre schnelle Genesung, sondern auch die nachhaltige Förderung Ihrer Gesundheit.
+        </p>
+        <p style="color:#164E63;opacity:0.85;margin-bottom:2rem;font-size:1rem;">
+          Wir arbeiten mit modernsten Geräten und Methoden und pflegen eine vertrauensvolle, empathische Beziehung zu unseren Patienten. Kassenpatienten und Privatpatienten sind herzlich willkommen.
+        </p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <span style="background:rgba(8,145,178,0.1);border:1px solid #A5F3FC;border-radius:8px;padding:6px 14px;font-size:0.85rem;font-weight:600;color:#0891B2;">✓ GKV & PKV anerkannt</span>
+          <span style="background:rgba(8,145,178,0.1);border:1px solid #A5F3FC;border-radius:8px;padding:6px 14px;font-size:0.85rem;font-weight:600;color:#0891B2;">✓ Modernste Ausstattung</span>
+          <span style="background:rgba(8,145,178,0.1);border:1px solid #A5F3FC;border-radius:8px;padding:6px 14px;font-size:0.85rem;font-weight:600;color:#0891B2;">✓ Zertifizierte Therapeuten</span>
+        </div>
+      </div>
+      <!-- Image -->
+      <div class="about-img" style="min-height:420px;">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80" alt="Physiotherapie Behandlung Frankfurt" style="width:100%;height:100%;object-fit:cover;border-radius:20px;min-height:420px;" onerror="this.style.display='none'">
+        <div style="position:absolute;bottom:1.5rem;left:1.5rem;background:rgba(255,255,255,0.95);border-radius:12px;padding:1rem 1.25rem;box-shadow:0 4px 20px rgba(8,145,178,0.2);">
+          <div style="font-family:'Lora',serif;font-size:1.5rem;font-weight:700;color:#0891B2;">12+</div>
+          <div style="font-family:'Raleway',sans-serif;font-size:0.85rem;color:#164E63;font-weight:600;">Jahre Erfahrung</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section id="warum-wir" class="section-pad" style="background:#0891B2;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <h2 style="color:#fff;">Warum Patienten uns vertrauen</h2>
+      <div style="width:60px;height:4px;background:rgba(255,255,255,0.4);border-radius:4px;margin:1rem auto 0;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+      <div class="stat-card" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:2.8rem;font-weight:700;font-family:'Lora',serif;margin-bottom:0.5rem;">12+</div>
+        <div style="font-size:1rem;font-weight:600;opacity:0.9;font-family:'Raleway',sans-serif;">Jahre Erfahrung</div>
+        <div style="font-size:0.85rem;opacity:0.75;margin-top:0.5rem;font-family:'Raleway',sans-serif;">Seit 2012 in Frankfurt tätig</div>
+      </div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:2.8rem;font-weight:700;font-family:'Lora',serif;margin-bottom:0.5rem;">1.500+</div>
+        <div style="font-size:1rem;font-weight:600;opacity:0.9;font-family:'Raleway',sans-serif;">Behandelte Patienten</div>
+        <div style="font-size:0.85rem;opacity:0.75;margin-top:0.5rem;font-family:'Raleway',sans-serif;">Alle Altersgruppen & Diagnosen</div>
+      </div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:2.8rem;font-weight:700;font-family:'Lora',serif;margin-bottom:0.5rem;">⭐ 4,9</div>
+        <div style="font-size:1rem;font-weight:600;opacity:0.9;font-family:'Raleway',sans-serif;">Bewertung auf Google</div>
+        <div style="font-size:0.85rem;opacity:0.75;margin-top:0.5rem;font-family:'Raleway',sans-serif;">Über 180 Patientenbewertungen</div>
+      </div>
+      <div class="stat-card" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);">
+        <div style="font-size:2.8rem;font-weight:700;font-family:'Lora',serif;margin-bottom:0.5rem;">6</div>
+        <div style="font-size:1rem;font-weight:600;opacity:0.9;font-family:'Raleway',sans-serif;">Therapiebereiche</div>
+        <div style="font-size:0.85rem;opacity:0.75;margin-top:0.5rem;font-family:'Raleway',sans-serif;">Ganzheitliche Betreuung</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section id="bewertungen" class="section-pad" style="background:#fff;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <span class="badge">Patientenstimmen</span>
+      <h2 style="color:#164E63;">Das sagen unsere Patienten</h2>
+      <div class="section-title-line"></div>
+      <p style="margin-top:1.25rem;color:#164E63;opacity:0.8;max-width:500px;margin-left:auto;margin-right:auto;font-size:1rem;">
+        Authentische Erfahrungsberichte aus Frankfurt und Umgebung.
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+      <!-- Testimonial 1 -->
+      <div class="testimonial-card">
+        <div class="stars" style="margin-bottom:0.75rem;">★★★★★</div>
+        <p style="color:#164E63;font-size:0.95rem;margin-bottom:1.25rem;font-style:italic;opacity:0.9;">
+          „Nach meinem Bandscheibenvorfall dachte ich, ich werde nie wieder schmerzfrei sein. Jonas Müller hat mir mit gezielter Rückentherapie und Manueller Therapie enorm geholfen. Nach 8 Wochen bin ich wieder voll arbeitsfähig – herzlichen Dank!"
+        </p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:44px;height:44px;background:linear-gradient(135deg,#22D3EE,#0891B2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Lora',serif;">M</div>
+          <div>
+            <div style="font-weight:600;color:#164E63;font-size:0.95rem;">Markus H.</div>
+            <div style="font-size:0.8rem;color:#0891B2;font-weight:500;">Frankfurt Sachsenhausen</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 2 -->
+      <div class="testimonial-card">
+        <div class="stars" style="margin-bottom:0.75rem;">★★★★★</div>
+        <p style="color:#164E63;font-size:0.95rem;margin-bottom:1.25rem;font-style:italic;opacity:0.9;">
+          „Als Hobbyfußballerin hatte ich eine Knieverletzung und war sehr besorgt. Das Team hier hat mich wunderbar durch die Sportphysiotherapie begleitet. Professionell, empathisch und äußerst kompetent. Ich kann die Praxis nur wärmstens empfehlen!"
+        </p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:44px;height:44px;background:linear-gradient(135deg,#22D3EE,#0891B2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Lora',serif;">L</div>
+          <div>
+            <div style="font-weight:600;color:#164E63;font-size:0.95rem;">Laura K.</div>
+            <div style="font-size:0.8rem;color:#0891B2;font-weight:500;">Frankfurt Nordend</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 3 -->
+      <div class="testimonial-card">
+        <div class="stars" style="margin-bottom:0.75rem;">★★★★★</div>
+        <p style="color:#164E63;font-size:0.95rem;margin-bottom:1.25rem;font-style:italic;opacity:0.9;">
+          „Der Hausbesuchsservice ist Gold wert! Nach meiner Hüft-OP konnte ich die Praxis nicht aufsuchen. Herr Müller kam zu mir nach Hause und behandelte mich professionell und fürsorglich. Die Praxis ist absolut empfehlenswert – top Qualität!"
+        </p>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <div style="width:44px;height:44px;background:linear-gradient(135deg,#22D3EE,#0891B2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Lora',serif;">W</div>
+          <div>
+            <div style="font-weight:600;color:#164E63;font-size:0.95rem;">Werner S.</div>
+            <div style="font-size:0.8rem;color:#0891B2;font-weight:500;">Frankfurt Bornheim</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="kontakt" class="section-pad" style="background:#ECFEFF;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem;">
+      <span class="badge">Kontakt & Termin</span>
+      <h2 style="color:#164E63;">So erreichen Sie uns</h2>
+      <div class="section-title-line"></div>
+      <p style="margin-top:1.25rem;color:#164E63;opacity:0.8;max-width:500px;margin-left:auto;margin-right:auto;font-size:1rem;">
+        Wir freuen uns auf Ihre Nachricht. Vereinbaren Sie noch heute Ihren Termin – persönlich, per Telefon oder E-Mail.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+      <!-- Contact Details -->
+      <div>
+        <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #A5F3FC;box-shadow:0 2px 12px rgba(8,145,178,0.07);margin-bottom:1.5rem;">
+          <h3 style="color:#0891B2;margin-bottom:1.5rem;">Kontaktdaten</h3>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div style="font-weight:600;color:#164E63;font-size:0.9rem;margin-bottom:0.25rem;">Adresse</div>
+              <div style="color:#164E63;opacity:0.85;font-size:0.95rem;">Physiotherapie Müller<br>Bockenheimer Anlage 15<br>60322 Frankfurt am Main</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div style="font-weight:600;color:#164E63;font-size:0.9rem;margin-bottom:0.25rem;">Telefon</div>
+              <a href="tel:+4969442188383" style="color:#0891B2;font-weight:600;font-size:1rem;text-decoration:none;transition:opacity 200ms;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">+49 69 4421 8833</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div style="font-weight:600;color:#164E63;font-size:0.9rem;margin-bottom:0.25rem;">E-Mail</div>
+              <a href="mailto:info@physio-mueller.de" style="color:#0891B2;font-weight:600;font-size:0.95rem;text-decoration:none;transition:opacity 200ms;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">info@physio-mueller.de</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opening Hours -->
+        <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #A5F3FC;box-shadow:0 2px 12px rgba(8,145,178,0.07);">
+          <h3 style="color:#0891B2;margin-bottom:1.25rem;">🕐 Öffnungszeiten</h3>
+          <div class="hours-row">
+            <span style="font-weight:600;color:#164E63;">Montag – Freitag</span>
+            <span style="color:#0891B2;font-weight:600;">08:00 – 19:00 Uhr</span>
+          </div>
+          <div class="hours-row">
+            <span style="font-weight:600;color:#164E63;">Samstag</span>
+            <span style="color:#0891B2;font-weight:600;">09:00 – 14:00 Uhr</span>
+          </div>
+          <div class="hours-row">
+            <span style="font-weight:600;color:#164E63;">Sonntag</span>
+            <span style="color:#64748b;">Geschlossen</span>
+          </div>
+          <div style="margin-top:1rem;padding:0.75rem 1rem;background:rgba(5,150,105,0.08);border-radius:8px;border-left:3px solid #059669;">
+            <p style="font-size:0.85rem;color:#059669;font-weight:600;">✓ Terminvereinbarung auch online möglich</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Placeholder + Contact Form -->
+      <div>
+        <!-- Google Maps Placeholder -->
+        <div class="map-placeholder" style="margin-bottom:1.5rem;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2559.099!2d8.6789!3d50.1155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDA2JzU1LjgiTiA4wrA0MCc0NC4wIkU!5e0!3m2!1sde!2sde!4v1620000000000"
+            width="100%" height="280" style="border:0;border-radius:16px;" allowfullscreen loading="lazy"
+            title="Physiotherapie Müller Frankfurt Standort"
+            onerror="this.style.display='none'">
+          </iframe>
+          <div style="text-align:center;padding:2rem;" id="map-fallback">
+            <div style="font-size:3rem;margin-bottom:1rem;">📍</div>
+            <div style="font-family:'Lora',serif;font-weight:600;color:#0891B2;font-size:1.1rem;">Physiotherapie Müller</div>
+            <div style="font-family:'Raleway',sans-serif;color:#164E63;opacity:0.8;font-size:0.9rem;margin-top:0.5rem;">Bockenheimer Anlage 15, 60322 Frankfurt</div>
+            <a href="https://maps.google.com/?q=Frankfurt+am+Main+Physiotherapie" target="_blank" rel="noopener" style="display:inline-block;margin-top:1rem;padding:8px 20px;background:#0891B2;color:#fff;border-radius:50px;font-size:0.85rem;font-weight:600;font-family:'Raleway',sans-serif;text-decoration:none;">In Google Maps öffnen</a>
+          </div>
+        </div>
+
+        <!-- Quick Contact Form -->
+        <div style="background:#fff;border-radius:16px;padding:2rem;border:1px solid #A5F3FC;box-shadow:0 2px 12px rgba(8,145,178,0.07);">
+          <h3 style="color:#0891B2;margin-bottom:1.25rem;">Schnellanfrage</h3>
+          <form onsubmit="handleFormSubmit(event)">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+              <div>
+                <label style="display:block;font-size:0.85rem;font-weight:600;color:#164E63;margin-bottom:0.4rem;">Vorname</label>
+                <input type="text" placeholder="Max" required style="width:100%;padding:10px 14px;border:1px solid #A5F3FC;border-radius:10px;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#164E63;outline:none;transition:border-color 200ms;" onfocus="this.style.borderColor='#0891B2'" onblur="this.style.borderColor='#A5F3FC'">
+              </div>
+              <div>
+                <label style="display:block;font-size:0.85rem;font-weight:600;color:#164E63;margin-bottom:0.4rem;">Nachname</label>
+                <input type="text" placeholder="Mustermann" required style="width:100%;padding:10px 14px;border:1px solid #A5F3FC;border-radius:10px;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#164E63;outline:none;transition:border-color 200ms;" onfocus="this.style.borderColor='#0891B2'" onblur="this.style.borderColor='#A5F3FC'">
+              </div>
+            </div>
+            <div style="margin-bottom:1rem;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;color:#164E63;margin-bottom:0.4rem;">Telefon</label>
+              <input type="tel" placeholder="+49 69 ..." style="width:100%;padding:10px 14px;border:1px solid #A5F3FC;border-radius:10px;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#164E63;outline:none;transition:border-color 200ms;" onfocus="this.style.borderColor='#0891B2'" onblur="this.style.borderColor='#A5F3FC'">
+            </div>
+            <div style="margin-bottom:1rem;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;color:#164E63;margin-bottom:0.4rem;">Anliegen</label>
+              <select style="width:100%;padding:10px 14px;border:1px solid #A5F3FC;border-radius:10px;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#164E63;outline:none;background:#fff;transition:border-color 200ms;" onfocus="this.style.borderColor='#0891B2'" onblur="this.style.borderColor='#A5F3FC'">
+                <option value="">Bitte wählen...</option>
+                <option>Krankengymnastik</option>
+                <option>Manuelle Therapie</option>
+                <option>Sportphysiotherapie</option>
+                <option>Massage</option>
+                <option>Rückentherapie</option>
+                <option>Hausbesuch</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div style="margin-bottom:1.25rem;">
+              <label style="display:block;font-size:0.85rem;font-weight:600;color:#164E63;margin-bottom:0.4rem;">Nachricht (optional)</label>
+              <textarea rows="3" placeholder="Kurze Beschreibung Ihres Anliegens..." style="width:100%;padding:10px 14px;border:1px solid #A5F3FC;border-radius:10px;font-family:'Raleway',sans-serif;font-size:0.9rem;color:#164E63;outline:none;resize:vertical;transition:border-color 200ms;" onfocus="this.style.borderColor='#0891B2'" onblur="this.style.borderColor='#A5F3FC'"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;text-align:center;">Anfrage senden</button>
+          </form>
+          <div id="form-success" style="display:none;margin-top:1rem;padding:1rem;background:rgba(5,150,105,0.1);border-radius:10px;border:1px solid rgba(5,150,105,0.3);color:#059669;font-weight:600;text-align:center;">
+            ✓ Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== JOBS BANNER ==================== -->
+<section style="background:#fff;padding:2rem 0;">
+  <div class="container">
+    <div class="jobs-banner">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:2rem;">🎯</span>
+        <div>
+          <div style="font-family:'Lora',serif;font-weight:700;font-size:1.2rem;">Wir suchen Verstärkung!</div>
+          <div style="font-family:'Raleway',sans-serif;font-size:0.9rem;opacity:0.9;margin-top:0.2rem;">Offene Stellen: Physiotherapeut/in (Vollzeit/Teilzeit) · Teamassistenz Praxisverwaltung</div>
+        </div>
+      </div>
+      <a href="mailto:info@physio-mueller.de?subject=Bewerbung Physiotherapeut Frankfurt" class="btn-secondary" style="border-color:rgba(255,255,255,0.6);white-space:nowrap;">Jetzt bewerben</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer style="background:#0C4A6E;color:#fff;padding:4rem 0 0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3rem;margin-bottom:3rem;">
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:1.25rem;">
+          <div style="width:40px;height:40px;background:linear-gradient(135deg,#22D3EE,#0891B2);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:1.2rem;">🩺</span>
+          </div>
+          <div>
+            <div style="font-family:'Lora',serif;font-weight:700;color:#fff;font-size:1rem;">Physiotherapie Müller</div>
+            <div style="font-family:'Raleway',sans-serif;font-size:0.75rem;color:rgba(255,255,255,0.6);letter-spacing:1px;">Frankfurt am Main</div>
+          </div>
+        </div>
+        <p style="font-family:'Raleway',sans-serif;color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.7;margin-bottom:1.25rem;">
+          Ihre moderne Physiotherapiepraxis im Herzen Frankfurts. Für Ihre Gesundheit – individuell, einfühlsam, nachhaltig.
+        </p>
+        <div style="display:flex;gap:0.75rem;">
+          <a href="tel:+4969442188383" style="width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;transition:background 200ms;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">📞</a>
+          <a href="mailto:info@physio-mueller.de" style="width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1rem;transition:background 200ms;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">✉️</a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h4 style="font-family:'Lora',serif;font-weight:600;margin-bottom:1.25rem;color:#fff;font-size:1rem;">Navigation</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:0.6rem;">
+          <li><a href="#leistungen" style="color:rgba(255,255,255,0.7);text-decoration:none;font-family:'Raleway',sans-serif;font-size:0.9rem;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Leistungen</a></li>
+          <li><a href="#ueber-uns" style="color:rgba(255,255,255,0.7);text-decoration:none;font-family:'Raleway',sans-serif;font-size:0.9rem;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Über uns</a></li>
+          <li><a href="#warum-wir" style="color:rgba(255,255,255,0.7);text-decoration:none;font-family:'Raleway',sans-serif;font-size:0.9rem;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Warum wir</a></li>
+          <li><a href="#bewertungen" style="color:rgba(255,255,255,0.7);text-decoration:none;font-family:'Raleway',sans-serif;font-size:0.9rem;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Bewertungen</a></li>
+          <li><a href="#kontakt" style="color:rgba(255,255,255,0.7);text-decoration:none;font-family:'Raleway',sans-serif;font-size:0.9rem;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Kontakt</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h4 style="font-family:'Lora',serif;font-weight:600;margin-bottom:1.25rem;color:#fff;font-size:1rem;">Kontakt</h4>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          <div style="display:flex;gap:0.6rem;align-items:flex-start;">
+            <span style="opacity:0.6;flex-shrink:0;">📍</span>
+            <span style="font-family:'Raleway',sans-serif;color:rgba(255,255,255,0.7);font-size:0.9rem;">Bockenheimer Anlage 15<br>60322 Frankfurt am Main</span>
+          </div>
+          <div style="display:flex;gap:0.6rem;align-items:center;">
+            <span style="opacity:0.6;flex-shrink:0;">📞</span>
+            <a href="tel:+4969442188383" style="font-family:'Raleway',sans-serif;color:rgba(255,255,255,0.7);font-size:0.9rem;text-decoration:none;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">+49 69 4421 8833</a>
+          </div>
+          <div style="display:flex;gap:0.6rem;align-items:center;">
+            <span style="opacity:0.6;flex-shrink:0;">✉️</span>
+            <a href="mailto:info@physio-mueller.de" style="font-family:'Raleway',sans-serif;color:rgba(255,255,255,0.7);font-size:0.9rem;text-decoration:none;transition:color 200ms;" onmouseover="this.style.color='#22D3EE'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">info@physio-mueller.de</a>
+          </div>
+          <div style="display:flex;gap:0.6rem;align-items:flex-start;">
+            <span style="opacity:0.6;flex-shrink:0;">🕐</span>
+            <div style="font-family:'Raleway',sans-serif;color:rgba(255,255,255,0.7);font-size:0.85rem;">Mo–Fr: 08:00–19:00 Uhr<br>Sa: 09:00–14:00 Uhr</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impressum -->
+      <div>
+        <h4 style="font-family:'Lora',serif;font-weight:600;margin-bottom:1.25rem;color:#fff;font-size:1rem;">Impressum</h4>
+        <div class="impressum-text" style="color:rgba(255,255,255,0.55);">
+          <p style="margin-bottom:0.5rem;"><strong style="color:rgba(255,255,255,0.75);">Physiotherapie Müller Frankfurt</strong></p>
+          <p style="margin-bottom:0.35rem;">Vertreten durch: Jonas Müller</p>
+          <p style="margin-bottom:0.35rem;">Bockenheimer Anlage 15</p>
+          <p style="margin-bottom:0.35rem;">60322 Frankfurt am Main</p>
+          <p style="margin-bottom:0.35rem;">USt-ID: DE312874491</p>
+          <p style="margin-bottom:0.35rem;">Amtsgericht Frankfurt</p>
+          <p style="margin-bottom:0.75rem;">HRB 55621</p>
+          <p style="margin-bottom:0.35rem;">📞 <a href="tel:+4969442188383" style="color:rgba(255,255,255,0.55);text-decoration:none;">+49 69 4421 8833</a></p>
+          <p>✉️ <a href="mailto:info@physio-mueller.de" style="color:rgba(255,255,255,0.55);text-decoration:none;">info@physio-mueller.de</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partners -->
+    <div style="border-top:1px solid rgba(255,255,255,0.1);padding:2rem 0;text-align:center;">
+      <div style="font-family:'Raleway',sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:1rem;text-transform:uppercase;letter-spacing:1px;">Unsere Geräte-Partner</div>
+      <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+        <span class="partner-badge">enraf-nonius.de</span>
+        <span class="partner-badge">chattanooga.de</span>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div style
